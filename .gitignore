@@ -1,0 +1,9 @@
+data/raw/
+data/processed/
+__pycache__/
+.venv/
+.env
+mlruns/
+mlflow.db
+.ipynb_checkpoints/
+*.zip
