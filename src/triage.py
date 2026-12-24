@@ -14,12 +14,14 @@ class Triage:
         self.X = self.vec.fit_transform(self.train["text"])
         self.clf = LogisticRegression(max_iter=1000, class_weight="balanced")
         self.clf.fit(self.X, self.train["product"])
+        self.products = self.train["product"].to_numpy()
 
     def run(self, text):
         x = self.vec.transform([text])
         probs = self.clf.predict_proba(x)[0]
         best = probs.argmax()
         sims = (x @ self.X.T).toarray()[0]
+        sims[self.products != self.clf.classes_[best]] = -1
         top = np.argsort(-sims)[:K]
         similar = []
         for i in top:
